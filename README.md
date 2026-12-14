@@ -21,11 +21,11 @@ Use Python 3.12: the converters need 3.12 or newer, TiLiA 3.12 or older. They us
 ```
 pip install -e .
 python -m venv .tilia-cli
-.tilia-cli/bin/pip install "TiLiA @ git+https://github.com/TimeLineAnnotator/desktop@v0.7.5"
+.tilia-cli/bin/pip install "TiLiA @ git+https://github.com/TimeLineAnnotator/desktop@v0.7.5" "sentry-sdk<3"
 export TILIA=$PWD/.tilia-cli/bin/tilia           # on Windows, .tilia-cli\Scripts\tilia.exe
 ```
 
-Releases before 0.7.5 stop at `timelines add harmony` (`invalid choice: 'harmony'`).
+Releases before 0.7.5 stop at `timelines add harmony` (`invalid choice: 'harmony'`). TiLiA 0.7.5 stops as it starts with sentry-sdk 3 (`TypeError: Unknown option 'send_default_pii'`), hence the pin.
 
 ## Run a converter
 
