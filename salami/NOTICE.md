@@ -71,7 +71,14 @@ audio the video covers, the annotators' SALAMI ids, licence and notes.
 
 ## The videos
 
-In December 2026, 557 of the 642 videos could be played: 66 had been
-removed, 17 were private or restricted and 2 could not be embedded. TiLiA reports that it cannot load such a video
-and opens the file without it; the annotations stay. A video that has been replaced by another upload of the same
-recording would need a new offset.
+In December 2026, YouTube still offered 557 of the 642 videos for embedding (they answer its oEmbed endpoint): 66
+had been removed, 17 were private or restricted and 2 could not be embedded. TiLiA reports that it cannot load such a
+video and opens the file without it; the annotations stay. A video that has been replaced by another upload of the
+same recording would need a new offset.
+
+Being offered for embedding does not mean TiLiA can play a video. TiLiA plays YouTube in Qt WebEngine, and the
+Qt WebEngine that comes with PySide6 decodes VP9, Opus and AV1 but not H.264 or AAC. Some videos, it seems older
+uploads that YouTube offers in H.264 only, then fail with "The requested content cannot be played in an HTML5
+player" (TimeLineAnnotator/desktop#589). That happens whether the video comes from these files or is loaded in TiLiA
+by hand, and again the file opens without it and the annotations stay. How many of the 557 videos this affects is
+not known.
