@@ -15,7 +15,8 @@ Each file has one hierarchy timeline per annotator's file, **Structure (ann1)**,
   a line with no letter as a comment, with its time in the video, on the segment it falls in.
 
 [`NOTICE.md`](NOTICE.md) gives the details: the time shift and the cuts, the pieces without a video length, the
-unlabelled segments, the videos that are no longer on YouTube and TiLiA's YouTube player failing on others.
+unlabelled segments, and which videos TiLiA can play (398 of 642: YouTube offers the others in formats TiLiA's player
+cannot decode, or not at all).
 
 ## Run
 

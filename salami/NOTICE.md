@@ -71,13 +71,22 @@ audio the video covers, the annotators' SALAMI ids, licence and notes.
 
 ## The videos
 
-In December 2026, YouTube still offered 557 of the 642 videos for embedding (they answer its oEmbed endpoint): 66
-had been removed, 17 were private or restricted and 2 could not be embedded. TiLiA reports that it cannot load such a
-video and opens the file without it; the annotations stay. A video that has been replaced by another upload of the
-same recording would need a new offset.
+TiLiA plays these videos in YouTube's embedded player, inside the Qt WebEngine that comes with PySide6. That engine
+decodes VP9, AV1 and Opus, but not H.264 or AAC. A video therefore plays only if YouTube offers it in VP9 or AV1 and
+with Opus audio. In December 2026, the 642 videos were each loaded in that player (Qt WebEngine 6.11.2,
+Chromium 140), from one place in Europe; what YouTube allows differs by country.
 
-Being offered for embedding does not mean TiLiA plays a video. In December 2026, TiLiA's YouTube player failed
-on videos of both kinds tried, an old upload and a recent one, with "The requested content cannot be played in an
-HTML5 player" (TimeLineAnnotator/desktop#589). That happens whether the video comes from these files or is loaded in
-TiLiA by hand, so it is not a fault of the files; the cause is not known yet. The file then opens without the video,
-and the annotations stay.
+| Videos | In TiLiA |
+| --- | --- |
+| 398 | load: YouTube offers VP9 or AV1 video and Opus audio |
+| 54 | fail: the video is offered in H.264 only |
+| 30 | fail: the video is offered in VP9, but its audio in AAC only |
+| 83 | not available: removed or private |
+| 76 | not available to the embedded player ("Video not available"), for instance in that country |
+| 1 | not available: age-restricted |
+
+The 84 that fail give "The requested content cannot be played in an HTML5 player" (YouTube's `html5.missingapi`,
+reported to TiLiA as error 5; TimeLineAnnotator/desktop#589). They fail in the same way when loaded in TiLiA by hand:
+it is not a fault of these files. In every case the file still opens, and the annotations stay.
+They can be followed with another copy of the same recording loaded as local media; a different recording would
+need a new offset.
