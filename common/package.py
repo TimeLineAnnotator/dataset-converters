@@ -8,6 +8,7 @@ LICENCES = {
     "CC-BY-4.0": ("Creative Commons Attribution 4.0 International", _CC + "by/4.0/"),
     "CC-BY-SA-4.0": ("Creative Commons Attribution-ShareAlike 4.0 International", _CC + "by-sa/4.0/"),
     "CC-BY-NC-SA-4.0": ("Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International", _CC + "by-nc-sa/4.0/"),
+    "CC0-1.0": ("Creative Commons Zero v1.0 Universal", "https://creativecommons.org/publicdomain/zero/1.0/"),
     "ODbL-1.0": ("Open Data Commons Open Database License v1.0", "https://opendatacommons.org/licenses/odbl/1-0/"),
     "MIT": ("MIT License", "https://opensource.org/license/mit"),
 }

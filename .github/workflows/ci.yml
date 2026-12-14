@@ -36,11 +36,12 @@ jobs:
             ffmpeg libavcodec-dev libavformat-dev libswscale-dev
 
       # The converters need `timelines add harmony` and `timelines import harmony`, which TiLiA has
-      # since release 0.7.5 (desktop#575 and #632).
+      # since release 0.7.5 (desktop#575 and #632). TiLiA 0.7.5 asks for sentry-sdk>=2.21 and passes
+      # an option that sentry-sdk 3 refuses, so it stops as it starts with 3.x.
       - name: Install TiLiA's command line
         run: |
           python -m venv .tilia-cli
-          .tilia-cli/bin/pip install "TiLiA @ git+https://github.com/TimeLineAnnotator/desktop@v0.7.5"
+          .tilia-cli/bin/pip install "TiLiA @ git+https://github.com/TimeLineAnnotator/desktop@v0.7.5" "sentry-sdk<3"
 
       # This repository, with format-converters (pinned) and, through it, TiLiA 0.7.0's parser as a library
       - name: Install this repository
